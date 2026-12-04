@@ -7,7 +7,9 @@
 
     config = lib.mkIf cfg.enable {
       environment.systemPackages = [ 
-        pkgs.prismlauncher
+        (pkgs.prismlauncher.override {
+          additionalLibs = [ pkgs.openxr-loader ];
+        })
 
         pkgs.jdk8    # 1.12.2 and older
         pkgs.jdk17   # 1.17 to 1.20

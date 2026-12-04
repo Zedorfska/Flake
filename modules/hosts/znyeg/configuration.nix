@@ -144,6 +144,7 @@
 
       chat = {
         nixcord.enable = true;
+        stoat.enable = true;
         tiny.enable = true;
       };
 
