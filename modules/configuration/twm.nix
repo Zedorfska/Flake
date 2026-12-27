@@ -20,7 +20,7 @@ in {
     config.device.twm = {
       defaults = {
         terminal = "kitty";
-        menu = "wofi --show drun";
+        menu = "wmenu-run";
         file_manager = "dolphin";
         screenshot = "hyprshot -m region --clipboard-only";
       };

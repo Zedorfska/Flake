@@ -9,6 +9,7 @@
       useUserPackages = true;
       useGlobalPkgs = true;
       backupFileExtension = "backup";
+      overwriteBackup = true;
       #force = true; # Evil mode
     };
   };

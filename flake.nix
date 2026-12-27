@@ -27,7 +27,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    millenium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
+    #millenium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
 
     copyparty.url = "github:9001/copyparty";
 

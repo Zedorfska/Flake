@@ -1,6 +1,7 @@
 { self, ... }: {
   flake.nixosModules.services-bundle = { ... }: {
     imports = [
+      self.nixosModules.beep
       self.nixosModules.dunst
       self.nixosModules.gpu-screen-recorder
       self.nixosModules.kanshi #
@@ -15,6 +16,8 @@
       self.nixosModules.mediawiki
       self.nixosModules.kitsu
       self.nixosModules.hedgedoc
+      self.nixosModules.xiu
+      self.nixosModules.sshd
     ];
   };
 }

@@ -33,12 +33,14 @@
           enable = true;
 
           discord = {
-            enable = true;
-            vencord.enable = true;
+            electron = {
+              enable = false;
+              clientMod = "equicord";
+            };
           };
 
           equibop = {
-            enable = true;
+            enable = false;
             settings = {
               autoUpdate = true;
               autoUpdateNotification = false;
@@ -59,10 +61,7 @@
           };
 
           legcord = {
-            enable = true;
-            # Optionally bundle Vencord or Equicord (also installs userPlugins)
-            vencord.enable = false;
-            equicord.enable = false;
+            enable = false;
 
             settings = {
               channel = "stable";
@@ -74,7 +73,7 @@
           };
 
           dorion = {
-            enable = false;
+            enable = true;
           };
 
           extraConfig = {
@@ -200,7 +199,7 @@
               spotifyCrack.enable = true;
               validReply.enable = true;
               validUser.enable = true;
-              youtubeAdblock.enable = true;
+              #youtubeAdblock.enable = true; # removed ...
               webRichPresence.enable = true; # IMPORTANT
               webScreenShareFixes.enable = true; # Vencord is web or whatever
               userPfp = # TODO: setup
@@ -307,7 +306,7 @@
               clientTheme = { enable = false; color = "c45a75"; };
               copyEmojiMarkdown.enable = true;
               copyFileContents.enable = true;
-              copyStickerLinks.enable = true;
+              #copyStickerLinks.enable = false; # removed ...
               dontRoundMyTimestamps.enable = true;
               # favoriteGifSearch.enable = true; # BROKEN
               fixCodeblockGap.enable = true;
@@ -317,7 +316,7 @@
               friendInvites.enable = true;
               #friendsSince.enable = true;
               fullSearchContext.enable = true;
-              fullUserInChatbox.enable = true;
+              #fullUserInChatbox.enable = true; # removed ...
               gameActivityToggle.enable = false;
               imageFilename.enable = false;
               imageZoom = { enable = false; }; # TODO: eventually set this up but ts ass
@@ -376,7 +375,7 @@
                 bgOpacity = 100.0;
                 #customTheme = "";
                 #theme = "";
-                tryHljs = "SECONDARY";
+                tryDiscordHighlighter = "SECONDARY";
                 useDevIcon = "GREYSCALE";
               };
               showAllMessageButtons.enable = false;
@@ -468,20 +467,16 @@
                 };
               noNitroUpsell.enable = true;
 
-              equicordHelper =
-                {
-                  enable = true;
-                  accountStandingButton = false;
-                  forceRoleIcon = false;
-                  noBulletPoints = false;
-                  noMirroredCamera = true;
-                  noModalAnimation = true;
-                  refreshSlashCommands = true;
-                  removeActivitySection = true;
-                  restoreFileDownloadButton = true;
-                  showYourOwnActivityButtons = false;
-                  disableAdoptTagPrompt = true;
-                };
+              equicordHelper.enable = true;
+              equiTweaks = {
+                enable = true;
+                noMirroredCamera = true;
+                noModalAnimation = true;
+                refreshSlashCommands = true;
+                removeActivitySection = true;
+                restoreFileDownloadButton = true;
+                disableAdoptTagPrompt = true;
+              };
               gifCollections.enable = false;
               gitHubRepos =
                 {
@@ -746,7 +741,7 @@
               ###
               ### Fixes
               ###
-              fixYoutubeEmbeds.enable = true;
+              #fixYoutubeEmbeds.enable = true; # removed ...
               searchFix.enable = true;
               streamingCodecDisabler =
               {

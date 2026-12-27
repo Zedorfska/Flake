@@ -7,24 +7,29 @@
     networking.hostName = "Znyeg";
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
+    environment.loginShellInit = ''
+      if [ -n "$XDG_VTNR" ]; then
+        gnome-keyring-daemon --start --components=secrets >/dev/null
+      fi
+    '';
+
     networking.firewall.allowedTCPPorts = [
-      443 80 # Webserver
       8100 # Bluemap
-      8080 #
       25565 25566 # Minecraft
-      47984 47989 48010 # Sunshine
-    ];
-    networking.firewall.allowedTCPPortRanges = [
-      { from = 1714; to = 1764; } # KDEConnect
     ];
 
     networking.firewall.allowedUDPPorts = [
       24454 # SVC
-      47998 47999 48000 48002 48010 # Sunshine
+      9 # WOL
     ];
     networking.firewall.allowedUDPPortRanges = [
       { from = 1714; to = 1764; } # KDEConnect
     ];
+
+    networking = {
+      interfaces.enp5s0.wakeOnLan.enable = true;
+      #firewall.allowedUDPPorts = [ 9 ];
+    };
 
     environment.variables = {
       #$EDITOR is defined in nvf.nix for when nvim is default
@@ -40,6 +45,7 @@
       drivers.amd.enable = true;
 
       services = {
+        beep.enable = false;
         copyparty.enable = false;
         gpu-screen-recorder.enable = true;
         kanshi.enable = true;
@@ -54,6 +60,8 @@
         mediawiki.enable = false;
         hedgedoc.enable = false;
         kitsu.enable = false;
+        xiu.enable = true;
+        sshd.enable = false;
       };
 
       environments = {
@@ -77,7 +85,7 @@
       };
 
       launchers = {
-        wofi.enable = true;
+        wofi.enable = false;
         wmenu.enable = true;
       };
 
@@ -91,7 +99,7 @@
       browsers = {
         librewolf.enable = true;
         firefox.enable = true;
-        tor.enable = true;
+        tor.enable = false;
       };
 
       cli = {
@@ -107,7 +115,7 @@
         yt-dlp.enable = true;
         networkmanager.enable = true;
         gitui.enable = false;
-        mullvad.enable = true;
+        mullvad.enable = false;
       };
 
       tools = {
@@ -116,8 +124,8 @@
         portals.enable = true;
         mpv.enable = true;
         qemu.enable = false;
-        wshowkeys.enable = true;
-        protonhax.enable = true;
+        wshowkeys.enable = false;
+        protonhax.enable = false;
       };
 
       software = {
@@ -135,16 +143,19 @@
         inkscape.enable = true;
         kdeconnect.enable = true;
         kdenlive.enable = true;
-        obsidian.enable = true;
+        obsidian.enable = false;
         libreoffice.enable = true;
-        blockbench.enable = true;
+        blockbench.enable = false;
         godot.enable = true;
-        sunshine.enable = true;
+        sunshine.enable = false;
       };
 
       chat = {
+        gajim.enable = true;
+        mum.enable = true;
+        mumble.enable = true;
         nixcord.enable = true;
-        stoat.enable = true;
+        stoat.enable = false;
         tiny.enable = true;
       };
 

@@ -6,7 +6,7 @@
     
     gsr = "${pkgs.gpu-screen-recorder}/bin/gpu-screen-recorder";
     
-    commonFlags = "-c mp4 -f 60 -a \"app-inverse:spotify|app-inverse:Firefox|app-inverse:LibreWolf|app-inverse:Music Player Daemon|app-inverse:WEBRTC VoiceEngine|app-inverse:paplay\" -a default_input -a \"app:WEBRTC VoiceEngine\" -a \"app:Firefox|app:LibreWolf|app:spotify|app:Music Player Daemon|app:paplay\" -q high -r 120 -replay-storage ram -restart-replay-on-save no -k auto -ac opus -ab 128 -fm cfr -bm auto -cr limited -tune performance -df no -cursor yes -keyint 2.0 -encoder gpu -o /home/${user}/Videos/Clips/ -ro /home/${user}/Videos/Recordings";
+    commonFlags = "-c mp4 -f 60 -a \"app-inverse:spotify|app-inverse:Firefox|app-inverse:LibreWolf|app-inverse:Music Player Daemon|app-inverse:WEBRTC VoiceEngine|app-inverse:Mumble|app-inverse:paplay\" -a default_input -a \"app:WEBRTC VoiceEngine|app:Mumble\" -a \"app:Firefox|app:LibreWolf|app:spotify|app:Music Player Daemon|app:paplay\" -q high -r 120 -replay-storage ram -restart-replay-on-save no -k auto -ac opus -ab 128 -fm cfr -bm auto -cr limited -tune performance -df no -cursor yes -keyint 2.0 -encoder gpu -o /home/${user}/Videos/Clips/ -ro /home/${user}/Videos/Recordings";
     
     mkRecorder = monitor: size: "${pkgs.bash}/bin/bash -c '${gsr} -w ${monitor} -s ${size} ${commonFlags}'";
 
